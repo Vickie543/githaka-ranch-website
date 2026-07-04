@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Signature element: the "ear-tag" motif — echoes the numbered livestock
+     ear tags used to identify animals on the ranch. Used for breed labels,
+     price badges, and section eyebrows. */
+  .ear-tag {
+    position: relative;
+    clip-path: polygon(
+      12% 0%,
+      100% 0%,
+      100% 100%,
+      12% 100%,
+      0% 50%
+    );
+  }
+
+  .ear-tag-hole {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    transform: translateY(-50%);
+    background: currentColor;
+    opacity: 0.35;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center bg-primary-800 py-1.5 pl-6 pr-4 text-xs
+      font-semibold uppercase tracking-[0.18em] text-white;
+    clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 12% 100%, 0% 50%);
+  }
+
+  .btn-call {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary
+      px-6 py-3 text-sm font-semibold text-white shadow-tag transition
+      hover:bg-primary-800 focus-visible:bg-primary-800 active:scale-[0.98];
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-md
+      bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-tag
+      transition hover:brightness-95 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-2
+      border-white/70 px-6 py-3 text-sm font-semibold text-white transition
+      hover:border-white hover:bg-white/10;
+  }
+}
