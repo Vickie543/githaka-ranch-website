@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "Githaka Ranch supplies premium Sahiwal cattle, dairy cows, Girolando heifers, Doper sheep, and Boer goats across Kenya. Healthy animals, affordable prices, trusted service. Call or WhatsApp 0785 502 321.",
+    "Githaka Ranch supplies premium Sahiwal cattle, dairy cows, Girolando heifers, Doper sheep, and Boer goats with nationwide delivery across Kenya. Based in Naromoru, Nyeri County. Call or WhatsApp 0785 502 321.",
   keywords: [
     "livestock for sale Kenya",
     "Sahiwal cattle Kenya",
@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     "Girolando heifers",
     "Githaka Ranch",
     "livestock farm Kenya",
+    "livestock farm Naromoru",
+    "livestock farm Nyeri County",
   ],
   authors: [{ name: SITE_CONFIG.name }],
   creator: SITE_CONFIG.name,
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
     description:
-      "Premium Sahiwal cattle, dairy cows, Girolando heifers, Doper sheep, and Boer goats across Kenya. Healthy animals, affordable prices, trusted service.",
+      "Premium Sahiwal cattle, dairy cows, Girolando heifers, Doper sheep, and Boer goats with nationwide delivery across Kenya. Based in Naromoru, Nyeri County.",
     images: [
       {
         url: "/images/logo.jpg",
@@ -81,14 +83,21 @@ const jsonLd = {
   "@type": ["LocalBusiness", "Farm"],
   name: SITE_CONFIG.name,
   description:
-    "Githaka Ranch supplies premium Sahiwal cattle, dairy cows, Girolando heifers, Doper sheep, and Boer goats across Kenya.",
+    "Githaka Ranch supplies premium Sahiwal cattle, dairy cows, Girolando heifers, Doper sheep, and Boer goats with nationwide delivery across Kenya.",
   telephone: SITE_CONFIG.phoneE164,
   url: SITE_CONFIG.url,
   image: `${SITE_CONFIG.url}/images/logo.jpg`,
   foundingDate: String(SITE_CONFIG.established),
   address: {
     "@type": "PostalAddress",
-    addressCountry: "KE",
+    addressLocality: SITE_CONFIG.location.town,
+    addressRegion: SITE_CONFIG.location.county,
+    addressCountry: SITE_CONFIG.location.countryCode,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: SITE_CONFIG.location.latitude,
+    longitude: SITE_CONFIG.location.longitude,
   },
   areaServed: "KE",
   priceRange: "KSh 5,000 - KSh 200,000",

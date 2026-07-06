@@ -57,18 +57,20 @@ app/
   sitemap.ts          Dynamic sitemap.xml
   robots.ts           Dynamic robots.txt
 components/
-  Navbar.tsx           Sticky nav with mobile menu + Call Now button
-  Hero.tsx             Full-width hero with headline + CTAs
+  Navbar.tsx           Sticky nav with mobile menu, Book Farm Visit + Call Now buttons
+  Hero.tsx             Full-width hero with headline, location, and CTAs
   LivestockSection.tsx Renders every breed card from data/livestock.ts
-  LivestockCard.tsx     Single breed: image, description, pricing table, CTAs
+  LivestockCard.tsx     Single breed: image, description, pricing table, CTAs, delivery badge
+  NationwideDelivery.tsx Delivery feature cards + Request Delivery CTA
   WhyChooseUs.tsx       Six animated feature cards
-  AboutSection.tsx      Ranch story + stats
+  AboutSection.tsx      Ranch story, stats, and location
+  FarmVisit.tsx         Farm visit appointment policy + booking CTAs
   Gallery.tsx           Responsive masonry gallery with lightbox
   Testimonials.tsx      Customer reviews
   FAQ.tsx               Accordion + FAQPage structured data
-  ContactForm.tsx       Zod-validated form with success state
-  ContactSection.tsx    Contact info + form
-  Footer.tsx            Quick links, contact, social icons
+  ContactForm.tsx       Zod-validated form with inquiry type, visit date, success state
+  ContactSection.tsx    Contact info, Google Maps embed, and the form
+  Footer.tsx            Quick links, contact, location, social icons
   FloatingButtons.tsx   Floating WhatsApp + Call buttons (every page)
 data/
   livestock.ts         All breeds, pricing tiers, and image references
@@ -88,6 +90,12 @@ public/images/           Ranch logo + livestock photography
   no component changes needed.
 - **Phone number / WhatsApp number** → edit `SITE_CONFIG` in `lib/utils.ts`.
   This one config drives every `tel:` and `wa.me` link on the site.
+- **Business location** → edit `SITE_CONFIG.location` in `lib/utils.ts`. This
+  drives the Hero, About, Contact, Footer, JSON-LD address/geo, and the
+  Google Maps embed.
+- **Appointment policy (fee, days, notice period)** → edit
+  `SITE_CONFIG.appointment` in `lib/utils.ts`. This drives the Farm Visit
+  section and the contact form's date validation.
 - **FAQ** → edit `data/faq.ts`.
 - **Testimonials** → edit `data/testimonials.ts`.
 - **Images** → replace files in `public/images/` (keep the same filenames,

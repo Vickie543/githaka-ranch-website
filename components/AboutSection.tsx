@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { MapPin } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/utils";
 
 export default function AboutSection() {
   return (
@@ -19,6 +21,10 @@ export default function AboutSection() {
             satisfaction. Whether you are starting a farm or expanding your
             herd, we provide trusted livestock at competitive prices.
           </p>
+          <p className="mt-4 flex items-center gap-2 text-sm font-medium text-white/70">
+            <MapPin size={16} className="text-accent" aria-hidden />
+            {SITE_CONFIG.location.line}
+          </p>
           <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
             <div>
               <dt className="text-xs uppercase tracking-wide text-white/60">
@@ -33,7 +39,7 @@ export default function AboutSection() {
                 Breeds
               </dt>
               <dd className="mt-1 font-display text-2xl font-bold text-accent">
-                5
+                6
               </dd>
             </div>
             <div>

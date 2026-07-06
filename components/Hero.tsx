@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone, MessageCircle, MapPin } from "lucide-react";
 import { SITE_CONFIG, telHref, whatsappHref } from "@/lib/utils";
 
 export default function Hero() {
@@ -33,6 +33,11 @@ export default function Hero() {
           We supply premium Sahiwal cattle, dairy cows, Girolando heifers,
           Doper sheep, and Boer goats across Kenya. Healthy animals,
           affordable prices, and trusted service.
+        </p>
+
+        <p className="mt-4 flex items-center gap-2 text-sm font-medium text-white/80">
+          <MapPin size={16} className="text-accent" aria-hidden />
+          {SITE_CONFIG.location.line}
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">

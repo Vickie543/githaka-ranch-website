@@ -2,9 +2,9 @@ import { FaqItem } from "@/types";
 
 export const faqs: FaqItem[] = [
   {
-    question: "Do you deliver livestock across Kenya?",
+    question: "Do you deliver across Kenya?",
     answer:
-      "Yes. We arrange delivery to farms across Kenya. Transport cost depends on distance and the number of animals — call or WhatsApp us for a quote to your county.",
+      "Yes. We offer nationwide livestock delivery to all counties in Kenya.",
   },
   {
     question: "Are the animals vaccinated?",
@@ -12,9 +12,20 @@ export const faqs: FaqItem[] = [
       "All animals leaving Githaka Ranch are veterinary monitored and vaccinated according to standard livestock health protocols before sale.",
   },
   {
-    question: "Can I visit the farm before purchasing?",
-    answer:
-      "Absolutely. We welcome farm visits by appointment so you can inspect the animals in person. Call or WhatsApp us to arrange a convenient time.",
+    question: "Can I visit the farm?",
+    answer: "Yes, visits are available strictly by appointment.",
+  },
+  {
+    question: "How much is the appointment fee?",
+    answer: "KES 2,500.",
+  },
+  {
+    question: "Which days are appointments available?",
+    answer: "Wednesday and Saturday only.",
+  },
+  {
+    question: "How early should I book?",
+    answer: "At least 2 days before your preferred visit date.",
   },
   {
     question: "How do I reserve an animal?",

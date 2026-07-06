@@ -4,42 +4,107 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Send, Info } from "lucide-react";
 import { livestock } from "@/data/livestock";
+import {
+  SITE_CONFIG,
+  isAllowedAppointmentDay,
+  meetsMinimumNotice,
+} from "@/lib/utils";
 
-const contactSchema = z.object({
-  fullName: z.string().min(2, "Please enter your full name"),
-  phone: z
-    .string()
-    .min(10, "Enter a valid phone number")
-    .regex(/^[0-9+\s-]+$/, "Enter a valid phone number"),
-  county: z.string().min(2, "Please enter your county"),
-  livestockInterest: z.string().min(1, "Please select an option"),
-  message: z.string().min(5, "Please add a short message"),
-});
+const INQUIRY_TYPES = [
+  "Livestock Purchase",
+  "Farm Visit Appointment",
+  "Delivery Inquiry",
+  "General Inquiry",
+] as const;
+
+const contactSchema = z
+  .object({
+    fullName: z.string().min(2, "Please enter your full name"),
+    phone: z
+      .string()
+      .min(10, "Enter a valid phone number")
+      .regex(/^[0-9+\s-]+$/, "Enter a valid phone number"),
+    county: z.string().min(2, "Please enter your county"),
+    inquiryType: z.enum(INQUIRY_TYPES, {
+      errorMap: () => ({ message: "Please select an inquiry type" }),
+    }),
+    livestockInterest: z.string().min(1, "Please select an option"),
+    preferredVisitDate: z.string().optional(),
+    message: z.string().min(5, "Please add a short message"),
+  })
+  .superRefine((data, ctx) => {
+    if (data.inquiryType !== "Farm Visit Appointment") return;
+
+    if (!data.preferredVisitDate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["preferredVisitDate"],
+        message: "Please select a preferred visit date",
+      });
+      return;
+    }
+
+    const date = new Date(`${data.preferredVisitDate}T00:00:00`);
+    if (Number.isNaN(date.getTime())) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["preferredVisitDate"],
+        message: "Please select a valid date",
+      });
+      return;
+    }
+
+    if (!isAllowedAppointmentDay(date)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["preferredVisitDate"],
+        message: "Appointments are only available on Wednesdays and Saturdays",
+      });
+    }
+
+    if (!meetsMinimumNotice(date)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["preferredVisitDate"],
+        message: `Please choose a date at least ${SITE_CONFIG.appointment.minNoticeDays} days from today`,
+      });
+    }
+  });
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [submittedInquiryType, setSubmittedInquiryType] = useState<
+    (typeof INQUIRY_TYPES)[number] | null
+  >(null);
+
   const {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
 
+  const inquiryType = watch("inquiryType");
+  const isFarmVisit = inquiryType === "Farm Visit Appointment";
+
   async function onSubmit(data: ContactFormData) {
     // Placeholder for future integration with an API route / email service.
     await new Promise((resolve) => setTimeout(resolve, 700));
     console.log("Contact form submission:", data);
+    setSubmittedInquiryType(data.inquiryType);
     setSubmitted(true);
     reset();
   }
 
   if (submitted) {
+    const isVisitSuccess = submittedInquiryType === "Farm Visit Appointment";
     return (
       <div
         role="status"
@@ -47,15 +112,19 @@ export default function ContactForm() {
       >
         <CheckCircle2 className="text-primary-700" size={40} aria-hidden />
         <h3 className="font-display text-xl font-bold text-primary-900">
-          Thank you — message received!
+          {isVisitSuccess ? "Appointment request received!" : "Thank you — message received!"}
         </h3>
         <p className="max-w-sm text-sm text-ink-light">
-          We&apos;ll get back to you shortly. For a faster response, call or
-          WhatsApp us directly.
+          {isVisitSuccess
+            ? "Thank you for your appointment request. Our team will contact you via phone or WhatsApp to confirm your booking and provide payment instructions for the KES 2,500 appointment fee."
+            : "We\u2019ll get back to you shortly. For a faster response, call or WhatsApp us directly."}
         </p>
         <button
           type="button"
-          onClick={() => setSubmitted(false)}
+          onClick={() => {
+            setSubmitted(false);
+            setSubmittedInquiryType(null);
+          }}
           className="mt-2 text-sm font-semibold text-primary-700 underline underline-offset-4"
         >
           Send another message
@@ -132,6 +201,34 @@ export default function ContactForm() {
       </div>
 
       <div>
+        <label htmlFor="inquiryType" className="mb-1.5 block text-sm font-semibold text-ink">
+          Inquiry Type
+        </label>
+        <select
+          id="inquiryType"
+          defaultValue=""
+          aria-invalid={!!errors.inquiryType}
+          aria-describedby={errors.inquiryType ? "inquiryType-error" : undefined}
+          {...register("inquiryType")}
+          className="w-full rounded-md border border-black/10 bg-white px-4 py-2.5 text-sm focus-visible:border-primary-600"
+        >
+          <option value="" disabled>
+            Select an inquiry type
+          </option>
+          {INQUIRY_TYPES.map((type) => (
+            <option key={type} value={type}>
+              {type}
+            </option>
+          ))}
+        </select>
+        {errors.inquiryType && (
+          <p id="inquiryType-error" className="mt-1 text-xs text-red-600">
+            {errors.inquiryType.message}
+          </p>
+        )}
+      </div>
+
+      <div>
         <label
           htmlFor="livestockInterest"
           className="mb-1.5 block text-sm font-semibold text-ink"
@@ -164,6 +261,43 @@ export default function ContactForm() {
           </p>
         )}
       </div>
+
+      {isFarmVisit && (
+        <div>
+          <label
+            htmlFor="preferredVisitDate"
+            className="mb-1.5 block text-sm font-semibold text-ink"
+          >
+            Preferred Visit Date
+          </label>
+          <input
+            id="preferredVisitDate"
+            type="date"
+            aria-invalid={!!errors.preferredVisitDate}
+            aria-describedby={
+              errors.preferredVisitDate ? "preferredVisitDate-error" : "preferredVisitDate-hint"
+            }
+            {...register("preferredVisitDate")}
+            className="w-full rounded-md border border-black/10 px-4 py-2.5 text-sm focus-visible:border-primary-600"
+          />
+          <p id="preferredVisitDate-hint" className="mt-1 text-xs text-ink-light">
+            Visits are available on Wednesdays and Saturdays only, at least{" "}
+            {SITE_CONFIG.appointment.minNoticeDays} days from today.
+          </p>
+          {errors.preferredVisitDate && (
+            <p id="preferredVisitDate-error" className="mt-1 text-xs text-red-600">
+              {errors.preferredVisitDate.message}
+            </p>
+          )}
+
+          <div className="mt-3 flex items-start gap-2 rounded-lg bg-accent-50 p-3 text-sm text-secondary-800">
+            <Info size={16} className="mt-0.5 shrink-0 text-accent-600" aria-hidden />
+            <span>
+              <strong>Farm Visit Appointment Fee:</strong> {SITE_CONFIG.appointment.feeLabel}
+            </span>
+          </div>
+        </div>
+      )}
 
       <div>
         <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-ink">

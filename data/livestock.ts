@@ -87,12 +87,12 @@ export const livestock: Livestock[] = [
     name: "Boer Goats",
     category: "goat",
     description: "Premium Boer goats ideal for meat production and breeding.",
-    image: "/images/boer-goat-1.jpg",
+    image: "/images/boer-goat-3.jpg",
     imageAlt: "Boer goat buck at Githaka Ranch",
     gallery: [
+      "/images/boer-goat-3.jpg",
       "/images/boer-goat-1.jpg",
       "/images/boer-goat-2.jpg",
-      "/images/boer-goat-3.jpg",
     ],
     pricing: [
       { label: "5 Months", price: 5500, priceLabel: "KSh 5,500" },
@@ -100,6 +100,31 @@ export const livestock: Livestock[] = [
       { label: "Mature Female", price: 15000, priceLabel: "KSh 15,000" },
       { label: "Mature Male", price: 15500, priceLabel: "KSh 15,500" },
       { label: "Ready to Serve", price: 18000, priceLabel: "KSh 18,000" },
+    ],
+  },
+  {
+    slug: "red-kalahari-goats",
+    name: "Red Kalahari Goats",
+    category: "goat",
+    description:
+      "Premium Red Kalahari goats known for their excellent meat quality, rapid growth, hardiness, and adaptability. Raised under proper veterinary care, these goats are ideal for breeding and commercial meat production.",
+    image: "/images/red-kalahari-1.jpg",
+    imageAlt: "Healthy Red Kalahari goat available for sale at Githaka Ranch",
+    gallery: ["/images/red-kalahari-1.jpg"],
+    pricing: [
+      { label: "5 Months", price: 6500, priceLabel: "KSh 6,500" },
+      { label: "7 Months", price: 9000, priceLabel: "KSh 9,000" },
+      { label: "Mature Female", price: 15000, priceLabel: "KSh 15,000" },
+      { label: "Mature Male", price: 18000, priceLabel: "KSh 18,000" },
+      { label: "Ready to Serve", price: 17000, priceLabel: "KSh 17,000" },
+    ],
+    features: [
+      "Premium Red Kalahari breed",
+      "Fast-growing and hardy",
+      "Excellent meat production",
+      "Healthy and veterinary monitored",
+      "Ideal for breeding and commercial farming",
+      "Well-fed and properly managed",
     ],
   },
 ];

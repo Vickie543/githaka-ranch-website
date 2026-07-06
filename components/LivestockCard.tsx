@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Phone, MessageCircle, Check } from "lucide-react";
+import { Phone, MessageCircle, Check, Truck } from "lucide-react";
 import { Livestock } from "@/types";
 import { telHref, whatsappHref } from "@/lib/utils";
 
@@ -33,6 +33,10 @@ export default function LivestockCard({
             {item.badge}
           </span>
         )}
+        <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-primary-950/85 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white shadow-tag backdrop-blur-sm">
+          <Truck size={13} aria-hidden />
+          Nationwide Delivery Available
+        </span>
       </div>
 
       <div className="flex flex-col justify-center gap-6 p-6 sm:p-10">

@@ -1,5 +1,5 @@
-import { Phone, MessageCircle, MapPin } from "lucide-react";
-import { SITE_CONFIG, telHref, whatsappHref } from "@/lib/utils";
+import { Phone, MessageCircle, MapPin, Truck } from "lucide-react";
+import { SITE_CONFIG, telHref, whatsappHref, googleMapsEmbedUrl, googleMapsDirectionsUrl } from "@/lib/utils";
 import ContactForm from "./ContactForm";
 
 export default function ContactSection() {
@@ -56,9 +56,28 @@ export default function ContactSection() {
               </span>
             </a>
 
-            <div className="flex items-center gap-4 rounded-xl bg-white/10 p-4">
+            <a
+              href={googleMapsDirectionsUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 rounded-xl bg-white/10 p-4 transition hover:bg-white/15"
+            >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
                 <MapPin size={20} aria-hidden />
+              </span>
+              <span>
+                <span className="block text-xs uppercase tracking-wide text-white/60">
+                  Farm location
+                </span>
+                <span className="font-display text-lg font-bold">
+                  {SITE_CONFIG.location.line}
+                </span>
+              </span>
+            </a>
+
+            <div className="flex items-center gap-4 rounded-xl bg-white/10 p-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
+                <Truck size={20} aria-hidden />
               </span>
               <span>
                 <span className="block text-xs uppercase tracking-wide text-white/60">
@@ -69,6 +88,18 @@ export default function ContactSection() {
                 </span>
               </span>
             </div>
+          </div>
+
+          <div className="mt-6 overflow-hidden rounded-xl ring-1 ring-white/15">
+            <iframe
+              title="Githaka Ranch location — Naromoru, Nyeri County, Kenya"
+              src={googleMapsEmbedUrl()}
+              width="100%"
+              height="220"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
 

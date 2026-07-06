@@ -36,5 +36,9 @@
   },
   "engines": {
     "node": ">=18.18.0"
+  },
+  "allowScripts": {
+    "sharp@0.33.5": true,
+    "unrs-resolver@1.12.2": true
   }
 }

@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, X, CalendarCheck } from "lucide-react";
 import { cn, SITE_CONFIG, telHref } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "Livestock", href: "#livestock" },
   { label: "About", href: "#about" },
+  { label: "Visit", href: "#visit" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
@@ -91,6 +92,18 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-3 md:flex">
+          <a
+            href="#visit"
+            className={cn(
+              "inline-flex items-center gap-2 rounded-md border-2 px-5 py-3 text-sm font-semibold transition",
+              scrolled
+                ? "border-secondary-600 text-secondary-700 hover:bg-secondary-50"
+                : "border-white/70 text-white hover:border-white hover:bg-white/10"
+            )}
+          >
+            <CalendarCheck size={16} aria-hidden />
+            Book Farm Visit
+          </a>
           <a href={telHref()} className="btn-call">
             <Phone size={16} aria-hidden />
             Call Now
@@ -126,6 +139,14 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <a
+            href="#visit"
+            onClick={() => setOpen(false)}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-md border-2 border-secondary-600 px-5 py-3 text-sm font-semibold text-secondary-700 hover:bg-secondary-50"
+          >
+            <CalendarCheck size={16} aria-hidden />
+            Book Farm Visit
+          </a>
           <a
             href={telHref()}
             className="btn-call mt-3 w-full"

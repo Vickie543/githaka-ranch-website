@@ -6,6 +6,7 @@ const QUICK_LINKS = [
   { label: "Home", href: "#home" },
   { label: "Livestock", href: "#livestock" },
   { label: "About", href: "#about" },
+  { label: "Visit", href: "#visit" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
@@ -55,6 +56,7 @@ export default function Footer() {
               Contact
             </h3>
             <p className="mt-4 text-sm text-white/80">{SITE_CONFIG.phoneDisplay}</p>
+            <p className="mt-1 text-sm text-white/60">{SITE_CONFIG.location.line}</p>
           </div>
 
           <div>
