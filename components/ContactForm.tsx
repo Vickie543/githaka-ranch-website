@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Loader2, Send, Info } from "lucide-react";
+import { CheckCircle2, Loader2, Send, Info, AlertCircle } from "lucide-react";
 import { livestock } from "@/data/livestock";
 import {
   SITE_CONFIG,
@@ -80,6 +80,7 @@ export default function ContactForm() {
   const [submittedInquiryType, setSubmittedInquiryType] = useState<
     (typeof INQUIRY_TYPES)[number] | null
   >(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -95,12 +96,19 @@ export default function ContactForm() {
   const isFarmVisit = inquiryType === "Farm Visit Appointment";
 
   async function onSubmit(data: ContactFormData) {
-    // Placeholder for future integration with an API route / email service.
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    console.log("Contact form submission:", data);
-    setSubmittedInquiryType(data.inquiryType);
-    setSubmitted(true);
-    reset();
+    setSubmitError(null);
+    try {
+      // Placeholder for future integration with an API route / email service.
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      setSubmittedInquiryType(data.inquiryType);
+      setSubmitted(true);
+      reset();
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      setSubmitError(
+        "Something went wrong while sending your message. Please try again, or call/WhatsApp us directly.",
+      );
+    }
   }
 
   if (submitted) {
@@ -317,6 +325,16 @@ export default function ContactForm() {
           </p>
         )}
       </div>
+
+      {submitError && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-200"
+        >
+          <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden />
+          <span>{submitError}</span>
+        </div>
+      )}
 
       <button type="submit" disabled={isSubmitting} className="btn-call justify-center">
         {isSubmitting ? (
